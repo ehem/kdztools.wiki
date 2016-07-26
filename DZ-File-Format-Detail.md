@@ -48,14 +48,14 @@ Many of these fields are totally unknown to me.  The comments are guesses based 
 
 This is the format of the header for a chunk.  The header is a total of 512 bytes long, all of which are included in the header's md5 checksum (even the zero pad bytes).
 
-0 "header" is the magic number "\x32\x96\x18\x74".
-1 "sliceName" is a name for the slice/partition, generally same as what the GPT has
-2 "chunkName" is a name for the chunk, generally sliceName + "_" + str(<starting block>) + ".bin"
-3 "targetSize" is a 4-byte integer counting how long the uncompressed data is, always a multiple of 512
-4 "dataSize" is the number of bytes of zlib-compressed data following the header (seek this far to next header)
-5 "md5" is the MD5 checksum of the chunk data once **uncompressed** (does not include wiped blocks)
-6 "targetAddr" specifies the block the output data starts at (multiply by 512 and start writing there for a full image of the device)
-7 "wipeCount" appears to list a number of blocks that should be wiped (TRIM?) prior to writing the data to the device
-8 "reserved" is always zero in all observed cases, believed reserved for future use
-9 "crc32" is the CRC32 of the chunk data once **uncompressed** (does not include wiped blocks)
-10 "pad" is currently always zero, believed reserved for future use
+0. "header" is the magic number "\x32\x96\x18\x74".
+1. "sliceName" is a name for the slice/partition, generally same as what the GPT has
+2. "chunkName" is a name for the chunk, generally sliceName + "_" + str(<starting block>) + ".bin"
+3. "targetSize" is a 4-byte integer counting how long the uncompressed data is, always a multiple of 512
+4. "dataSize" is the number of bytes of zlib-compressed data following the header (seek this far to next header)
+5. "md5" is the MD5 checksum of the chunk data once **uncompressed** (does not include wiped blocks)
+6. "targetAddr" specifies the block the output data starts at (multiply by 512 and start writing there for a full image of the device)
+7. "wipeCount" appears to list a number of blocks that should be wiped (TRIM?) prior to writing the data to the device
+8. "reserved" is always zero in all observed cases, believed reserved for future use
+9. "crc32" is the CRC32 of the chunk data once **uncompressed** (does not include wiped blocks)
+10. "pad" is currently always zero, believed reserved for future use
