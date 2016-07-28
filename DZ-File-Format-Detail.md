@@ -28,7 +28,7 @@ Documenting what is known about the file format by people outside of LG.  The la
 
 Many of these fields are totally unknown to me.  The comments are guesses based on examination of samples.
 
-"chunkCount" is known to be a 4-byte little-endian value counting the number of chunks in the file (see below for format).  "md5" is known to be the MD5 hash of all the chunk headers concatenated together.
+"chunkCount" is known to be a 4-byte little-endian value counting the number of chunks in the file (see below for format).  "md5" is known to be the MD5 hash of all the chunk headers concatenated together.  "version" is known to be identical to the on-device Android property "ro.lge.factoryversion" (safe to copy).
 
 ## Chunk Format
 
