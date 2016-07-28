@@ -15,8 +15,8 @@ Documenting what is known about the file format by people outside of LG.  The la
                 ('md5',         ('16s',  False)),       # MD5 of chunk headers
                 ('unknown0',    ('I',    False)),
                 ('reserved1',   ('I',    True)),        # currently always zero
-                ('unknown1',    ('I',    False)),
-                ('unknown2',    ('16s',  False)),       # MD5 checksum?
+                ('unknown1',    ('I',    False)),       # unknown (and need to know!)
+                ('unknown2',    ('16s',  False)),       # unknown (and need to know!)
                 ('unknown3',    ('48s',  False)),       # Id? windows thing?
                 ('build_type',  ('20s',  True)),        # "user"???
                 ('unknown4',    ('8s',   False)),       # version code?
