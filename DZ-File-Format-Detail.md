@@ -21,7 +21,7 @@ Documenting what is known about the file format by people outside of LG.  The la
                 ('build_type',  ('20s',  True)),        # "user"???
                 ('unknown3',    ('4s',   False)),       # version code?  CRC?
                 ('androidVer',  ('10s',  True)),        # Android ver, optional
-#anti-rollback minimum date? absent from Lollipop, "122142720" on all other V10
+  #anti-rollback minimum date? absent from Lollipop, "122142720" on all other V10
                 ('oldDateCode', ('10s',  True)),        # prior firmware date?
                 ('reserved5',   ('I',    True)),        # currently always zero
                 ('unknown4',    ('I',    False)),       # sometimes 256?
@@ -43,7 +43,7 @@ Many of these fields are totally unknown to me.  The comments are guesses based 
                 ('md5',         ('16s',  False)),       # MD5 of target image
                 ('targetAddr',  ('I',    False)),       # first block to write
                 ('trimCount',   ('I',    False)),       # blocks to TRIM before
-                ('order',       ('I',    True)),        # order to write chunk
+                ('pass',       ('I',    True)),         # pass to write chunk
                 ('crc32',       ('I',    False)),       # CRC32 of target image
                 ('pad',         ('372s', True)),        # currently always zero
         ])
@@ -58,6 +58,6 @@ This is the format of the header for a chunk.  The header is a total of 512 byte
 5. "md5" is the MD5 checksum of the chunk data once **uncompressed** (does not include wiped blocks)
 6. "targetAddr" specifies the block the output data starts at (multiply by 512 and start writing there for a full image of the device)
 7. "wipeCount" appears to list a number of blocks that should be wiped (TRIM?) prior to writing the data to the device
-8. "order" indicates what order to write this chunk in, I suspect LG's tools write all chunks with order==0, ensure the data is actually written, then move on to chunks with order==1, until the maximum order is reached
+8. "pass" indicates what order to write this chunk in, I suspect LG's tools write all chunks with order==0, ensure the data is actually written, then move on to chunks with order==1, until the maximum order is reached (could also be the reverse)
 9. "crc32" is the CRC32 of the chunk data once **uncompressed** (does not include wiped blocks)
 10. "pad" is currently always zero, believed reserved for future use
