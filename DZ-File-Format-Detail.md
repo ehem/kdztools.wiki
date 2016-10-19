@@ -21,7 +21,6 @@ Documenting what is known about the file format by people outside of LG.  The la
                 ('build_type',  ('20s',  True)),        # "user"???
                 ('unknown3',    ('4s',   False)),       # version code?  CRC?
                 ('androidVer',  ('10s',  True)),        # Android ver, optional
- () #anti-rollback minimum date? absent from Lollipop, "122142720" on all other V10
                 ('oldDateCode', ('10s',  True)),        # prior firmware date?
                 ('reserved5',   ('I',    True)),        # currently always zero
                 ('unknown4',    ('I',    False)),       # sometimes 256?
